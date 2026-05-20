@@ -92,7 +92,6 @@ public class MainActivity5 extends AppCompatActivity {
         }   else if (id == R.id.button6) {
                 Cursor cursor;
                 sqlDB = helper.getWritableDatabase();
-                //Cursor cursor;
                 cursor = sqlDB.rawQuery("SELECT * FROM book WHERE name = ?", new String[]{et2.getText().toString()});
                 String list = "";
                 while (cursor.moveToNext()) {
@@ -101,12 +100,13 @@ public class MainActivity5 extends AppCompatActivity {
                     list += cursor.getString(2) + ":";
                     list += cursor.getInt(3);
                     list += "\n";
-            }
+                }
+                et5.setText(list);
+                sqlDB.close();
 
         }    else if (id == R.id.button7) {
                     Cursor cursor;
                     sqlDB = helper.getWritableDatabase();
-                    //Cursor cursor;
                     cursor = sqlDB.rawQuery("SELECT * FROM book Where author = ?", new String[]{et3.getText().toString()});
                     String list = "";
                     while (cursor.moveToNext()) {
@@ -116,6 +116,8 @@ public class MainActivity5 extends AppCompatActivity {
                         list += cursor.getInt(3);
                         list += "\n";
                     }
+                    et5.setText(list);
+                    sqlDB.close();
 
         }
     }
